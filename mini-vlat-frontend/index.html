@@ -1,75 +1,102 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Eyetracking - Visualization Literacy & Gaze Patterns</title>
-
-    <!-- Correct stylesheet path -->
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-VLAT | Visualization Literacy</title>
+    <link rel="stylesheet" href="css/home.css">
 </head>
-
 <body>
-
-<header class="header">
-    <h1>Eyetracking - Visualization Literacy & Gaze Patterns</h1>
-    <h2>Wähle eine Testvariante aus</h2>
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-name">Mini-VLAT</span>
+        <span class="brand-context">Research Platform</span>
+    </a>
+    <a class="results-link" href="html/results.html">
+        View results <span aria-hidden="true">↗</span>
+    </a>
 </header>
 
-<div class="main-container">
-    <div class="cards">
+<main class="main-layout">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <h1 id="hero-title">How do we<br><em>read data?</em></h1>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p>An experiment in visual attention and the way we understand data visualizations.</p>
+        </div>
+        <figure class="gaze-figure">
+            <img src="images/gaze-illustration.png" alt="Illustrative scanpath with connected fixation points over an abstract chart.">
+            <figcaption>Illustrative gaze path</figcaption>
+        </figure>
+    </section>
 
-        <!-- Test A -->
-        <div class="card" onclick="location.href='html/questionsA/q1_treemap.html'">
-            <h3>Test A</h3>
-            <strong class="card-strong">Original Mini-VLAT</strong>
-            <p>
-                Mit Zeitlimit<br><br>
-            </p>
+    <section class="selection" aria-labelledby="selection-title">
+        <h2 id="selection-title">Select a test condition</h2>
+
+        <div class="study-facts" aria-label="Study scope">
+            <div class="fact"><span class="fact-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>4</strong> Test conditions</span></div>
+            <div class="fact"><span class="fact-pages" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>12</strong> Tasks per test</span></div>
         </div>
 
-        <!-- Test B -->
-        <div class="card" onclick="location.href='html/questionsB/q1_treemap.html'">
-            <h3>Test B</h3>
-            <strong class="card-strong">Zeit + Feedback</strong>
-            <p>
-                Mit Zeitlimit und Feedback nach jeder Frage<br><br>
-            </p>
+        <div class="condition-matrix">
+            <div class="matrix-empty" aria-hidden="true"></div>
+            <div class="column-label no-feedback">No feedback</div>
+            <div class="column-label with-feedback">With feedback</div>
+
+            <div class="row-label">Timed</div>
+            <a class="condition-card" href="html/questionsA/q1_treemap.html" aria-label="Test A: Timed, no immediate feedback">
+                <div class="card-heading">
+                    <span class="test-letter">A</span>
+                    <h3>Timed,<br>no feedback</h3>
+                </div>
+                <div class="card-detail">
+                    <div class="condition-icons" aria-hidden="true"><span class="clock-icon"></span></div>
+                    <p>A time limit per task. No immediate feedback.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="condition-card" href="html/questionsB/q1_treemap.html" aria-label="Test B: Timed, with immediate feedback">
+                <div class="card-heading">
+                    <span class="test-letter">B</span>
+                    <h3>Timed,<br>with feedback</h3>
+                </div>
+                <div class="card-detail">
+                    <div class="condition-icons" aria-hidden="true"><span class="clock-icon"></span><span class="feedback-icon">✓</span></div>
+                    <p>A time limit per task. Immediate feedback after each task.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <div class="row-label">Untimed</div>
+            <a class="condition-card" href="html/questionsD/q1_treemap.html" aria-label="Test D: Untimed, no immediate feedback">
+                <div class="card-heading">
+                    <span class="test-letter">D</span>
+                    <h3>Untimed,<br>no feedback</h3>
+                </div>
+                <div class="card-detail">
+                    <div class="condition-icons" aria-hidden="true"><span class="infinity-icon">∞</span></div>
+                    <p>No time limit. No immediate feedback.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="condition-card" href="html/questionsC/q1_treemap.html" aria-label="Test C: Untimed, with immediate feedback">
+                <div class="card-heading">
+                    <span class="test-letter">C</span>
+                    <h3>Untimed,<br>with feedback</h3>
+                </div>
+                <div class="card-detail">
+                    <div class="condition-icons" aria-hidden="true"><span class="infinity-icon">∞</span><span class="feedback-icon">✓</span></div>
+                    <p>No time limit. Immediate feedback after each task.</p>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
         </div>
+    </section>
+</main>
 
-        <!-- Test C -->
-        <div class="card" onclick="location.href='html/questionsC/q1_treemap.html'">
-            <h3>Test C</h3>
-            <strong class="card-strong">Ohne Zeit + Feedback</strong>
-            <p>
-                Kein Zeitlimit und Feedback nach jeder Frage<br><br>
-
-            </p>
-        </div>
-
-        <!-- Test D -->
-        <div class="card" onclick="location.href='html/questionsD/q1_treemap.html'">
-            <h3>Test D </h3>
-            <strong class="card-strong">Original Mini-VLAT (ohne Zeit)</strong>
-            <p>
-                Kein Zeitlimit<br><br>
-            </p>
-        </div>
-
-
-    </div>
-
-    <!-- Results page -->
-    <button class="results-btn" onclick="location.href='html/results.html'">
-        Ergebnisse ansehen
-    </button>
-
-</div>
-
-<footer>
-    © 2025 Eye tracking Research Project – Universität Stuttgart
+<footer class="site-footer">
+    <span>Universität Stuttgart <span class="footer-dot">·</span> Eye-Tracking Research Project</span>
+    <span>2025</span>
 </footer>
-
-<div class="bottom-lavender-bar"></div>
-
 </body>
 </html>

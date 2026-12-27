@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const testType = params.get("test_type");
 
     if (!testId || !testType) {
-        alert("Fehlende Testinformationen. Feedback kann nicht zugeordnet werden.");
+        alert("Missing test information. Feedback cannot be linked.");
         return;
     }
 
@@ -154,11 +154,11 @@ async function submitFeedback() {
 
         if (!res.ok) throw new Error();
 
-        alert("Vielen Dank! Ihr Feedback wurde gespeichert.");
+        alert("Thank you! Your feedback has been saved.");
         window.location.href = "../html/results.html";
 
     } catch {
-        alert("Fehler beim Speichern des Feedbacks.");
+        alert("Unable to save feedback.");
     }
 }
 

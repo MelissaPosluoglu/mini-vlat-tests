@@ -1,199 +1,184 @@
-// =====================================================
-// RESULTS VIEW SCRIPT
-// Loads test results, handles deletion and feedback view
-// =====================================================
+"use strict";
 
-/**
- * Fetches and renders results for a given test type
- * @param {string} testType - Test identifier (A, B, C, D)
- * @param {string} tableId - HTML table ID where results are rendered
- */
-const API_BASE =  "http://localhost:8000";
+const API_BASE = "http://localhost:8000";
+const conditions = ["A", "B", "C", "D"];
+const byId = id => document.getElementById(id);
 
-async function loadResults(testType, tableId) {
-    const response = await fetch(`${API_BASE}/results/${testType}`);
-    const data = await response.json();
+function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = String(value);
+    return node;
+}
 
-    const tbody = document.querySelector(`#${tableId} tbody`);
-    tbody.innerHTML = "";
+function formatTime(value) {
+    return value !== null && value !== undefined && Number.isFinite(Number(value))
+        ? Number(value).toFixed(1) + " s" : "—";
+}
 
-    data.forEach(entry => {
-        const tr = document.createElement("tr");
+function button(label, className, callback) {
+    const node = element("button", className, label);
+    node.type = "button";
+    node.addEventListener("click", callback);
+    return node;
+}
 
-        // Build detailed answer list (question, time, correctness)
-        const answersHTML = entry.answers
-            .map(a => `${a.question_id}: ${fmt1(a.time_taken)}s — ${a.is_correct ? "✔" : "✖"}`)
-            .join("<br>");
-
-        tr.innerHTML = `
-            <td>
-                <span class="participant-name" id="name-${entry._id}">
-                    ${entry.participantNumber}
-                </span>
-
-                <input
-                    type="text"
-                    class="edit-input"
-                    id="input-${entry._id}"
-                    value="${entry.participantNumber}"
-                    style="display:none; width:90px;"
-                >
-
-                <button class="edit-btn" onclick="editName('${entry._id}')">✏️</button>
-                <button class="save-btn" onclick="saveName('${entry._id}')" style="display:none;">💾</button>
-            </td>
-
-            <td>${fmt1(entry.total_time)}</td>
-            <td><span class="score-badge">${entry.score ?? "-"}</span></td>
-
-            <td>
-                <div class="answers-btn" onclick="toggleAnswers(this)">
-                    anzeigen ▼
-                </div>
-                <div class="answer-box">${answersHTML}</div>
-            </td>
-
-            <td>
-                <button class="feedback-btn" onclick="viewFeedback('${entry._id}')">
-                    Feedback
-                </button>
-            </td>
-        `;
-
-        tbody.appendChild(tr);
+function renderParticipant(entry) {
+    const box = element("div", "participant-controls");
+    const name = element("span", "participant-name", entry.participantNumber ?? "—");
+    const input = element("input", "edit-input");
+    input.type = "text";
+    input.value = entry.participantNumber ?? "";
+    input.setAttribute("aria-label", "Participant ID");
+    const edit = button("Edit", "edit-btn", () => toggle(true));
+    const cancel = button("Cancel", "cancel-btn", () => {
+        input.value = entry.participantNumber ?? "";
+        toggle(false);
     });
-}
-
-/**
- * Formats a number with one decimal place
- * Returns "-" if value is null or undefined
- */
-function fmt1(x) {
-    if (x === null || x === undefined) return "-";
-    return Number(x).toFixed(1);
-}
-
-/**
- * Toggles visibility of the answer details for a result row
- */
-function toggleAnswers(el) {
-    const box = el.nextElementSibling;
-    const visible = box.style.display === "block";
-    box.style.display = visible ? "none" : "block";
-    el.textContent = visible ? "anzeigen ▼" : "verbergen ▲";
-}
-
-
-// -----------------------------------------------------
-// INITIAL LOAD FOR ALL TEST VARIANTS
-// -----------------------------------------------------
-
-loadResults("A", "tableA");
-loadResults("B", "tableB");
-loadResults("C", "tableC");
-loadResults("D", "tableD");
-
-
-// -----------------------------------------------------
-// DELETE PARTICIPANT (ALL TESTS + FEEDBACK)
-// -----------------------------------------------------
-
-async function deleteParticipant() {
-    const participantNumber = document.getElementById("deleteInput").value.trim();
-
-    if (!participantNumber) {
-        alert("Bitte eine Teilnehmernummer eingeben!");
-        return;
-    }
-
-    const confirmDelete = confirm(`Soll der Teilnehmer ${participantNumber} wirklich gelöscht werden?`);
-    if (!confirmDelete) return;
-
-    try {
-        const response = await fetch(`${API_BASE}/delete/${participantNumber}`, {
-            method: "DELETE"
-        });
-
-        if (response.ok) {
-            alert(`Teilnehmer ${participantNumber} erfolgreich gelöscht.`);
-            location.reload();
-        } else {
-            const error = await response.json();
-            alert(`Fehler: ${error.detail || "Löschen nicht möglich"}`);
+    const save = button("Save", "save-btn", async () => {
+        const newName = input.value.trim();
+        if (!newName) {
+            alert("Enter a participant ID.");
+            return;
         }
-    } catch (err) {
-        console.error(err);
-        alert("Serverfehler beim Löschen.");
+        input.disabled = save.disabled = cancel.disabled = true;
+        try {
+            const response = await fetch(
+                `${API_BASE}/participant/${encodeURIComponent(entry._id)}?participantNumber=${encodeURIComponent(newName)}`,
+                { method: "PATCH" }
+            );
+            if (!response.ok) throw new Error("Update failed.");
+            entry.participantNumber = newName;
+            name.textContent = newName;
+            toggle(false);
+        } catch {
+            alert("The participant ID could not be saved.");
+        } finally {
+            input.disabled = save.disabled = cancel.disabled = false;
+        }
+    });
+    function toggle(editing) {
+        name.hidden = edit.hidden = editing;
+        input.hidden = save.hidden = cancel.hidden = !editing;
+        if (editing) input.focus();
+    }
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") save.click();
+        if (event.key === "Escape") cancel.click();
+    });
+    box.append(name, edit, input, save, cancel);
+    toggle(false);
+    return box;
+}
+
+function renderResponses(answers) {
+    const container = element("div");
+    const details = element("div", "answer-box");
+    details.hidden = true;
+    const list = element("ul", "answer-list");
+    for (const answer of answers) {
+        const correctness = answer.is_correct === true ? "Correct"
+            : answer.is_correct === false ? "Incorrect" : "Not graded";
+        list.append(element("li", "", `${answer.question_id ?? "Question"} · ${formatTime(answer.time_taken)} · ${correctness}`));
+    }
+    details.append(list);
+    const toggle = button(answers.length ? `View ${answers.length} responses ▾` : "No responses",
+        "answers-btn", () => {
+            details.hidden = !details.hidden;
+            toggle.setAttribute("aria-expanded", String(!details.hidden));
+            toggle.textContent = (details.hidden ? "View" : "Hide") + ` ${answers.length} responses ` + (details.hidden ? "▾" : "▴");
+        });
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.disabled = !answers.length;
+    container.append(toggle, details);
+    return container;
+}
+
+function renderRow(entry, condition) {
+    const row = element("tr");
+    const participant = element("td");
+    participant.append(renderParticipant(entry));
+    const score = element("td");
+    score.append(element("span", "score-badge", entry.score ?? "—"));
+    const responses = element("td");
+    responses.append(renderResponses(Array.isArray(entry.answers) ? entry.answers : []));
+    const feedback = element("td");
+    feedback.append(button("View feedback", "feedback-btn", () => {
+        window.location.href = `feedback-view.html?test_id=${encodeURIComponent(entry._id)}&test_type=${encodeURIComponent(condition)}`;
+    }));
+    row.append(participant, element("td", "", formatTime(entry.total_time)), score, responses, feedback);
+    return row;
+}
+
+function emptyRow(tbody, message) {
+    const row = element("tr");
+    const cell = element("td", "empty-row", message);
+    cell.colSpan = 5;
+    row.append(cell);
+    tbody.replaceChildren(row);
+}
+
+async function loadResults(condition) {
+    const tbody = document.querySelector(`#table${condition} tbody`);
+    const count = byId(`count${condition}`);
+    try {
+        const response = await fetch(`${API_BASE}/results/${condition}`);
+        if (!response.ok) throw new Error("Request failed");
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("Unexpected data");
+        count.textContent = `${entries.length} ${entries.length === 1 ? "session" : "sessions"}`;
+        if (!entries.length) emptyRow(tbody, "No saved sessions for this condition.");
+        else tbody.replaceChildren(...entries.map(entry => renderRow(entry, condition)));
+        return entries;
+    } catch {
+        count.textContent = "Unavailable";
+        emptyRow(tbody, "Unable to load sessions. Check the backend connection.");
+        return null;
     }
 }
 
-// -----------------------------------------------------
-// NAVIGATION HELPERS
-// -----------------------------------------------------
-
-/**
- * Opens feedback detail view for a specific test
- */
-function viewFeedback(testId) {
-    window.location.href =
-        `../html/feedback-view.html?test_id=${encodeURIComponent(testId)}`;
+async function refreshResults() {
+    byId("totalSessions").textContent = "—";
+    byId("finishedSessions").textContent = "—";
+    byId("resultsStatus").textContent = "Loading saved test sessions…";
+    const results = await Promise.all(conditions.map(loadResults));
+    if (results.every(Array.isArray)) {
+        const entries = results.flat();
+        byId("totalSessions").textContent = entries.length;
+        byId("finishedSessions").textContent = entries.filter(entry =>
+            entry.score !== null && entry.score !== undefined &&
+            entry.total_time !== null && entry.total_time !== undefined
+        ).length;
+        byId("resultsStatus").textContent = "";
+    } else {
+        byId("resultsStatus").textContent = "Some results could not be loaded. Summary totals are unavailable.";
+    }
 }
 
-/**
- * Navigate back to the start page
- */
-function goHome() {
-    window.location.href = "../index.html";
-}
-
-
-// -----------------------------------------------------
-// EDIT PARTICIPANT NAME
-// -----------------------------------------------------
-
-function editName(testId) {
-    document.getElementById(`name-${testId}`).style.display = "none";
-    document.getElementById(`input-${testId}`).style.display = "inline-block";
-
-    document.querySelector(`[onclick="editName('${testId}')"]`).style.display = "none";
-    document.querySelector(`[onclick="saveName('${testId}')"]`).style.display = "inline-block";
-}
-
-async function saveName(testId) {
-    const input = document.getElementById(`input-${testId}`);
-    const newName = input.value.trim();
-
-    if (!newName) {
-        alert("Name darf nicht leer sein");
+byId("deleteForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const input = byId("deleteInput");
+    const participant = input.value.trim();
+    if (!participant) return;
+    if (["undefined", "null", "None"].includes(participant)) {
+        alert("This is a reserved backend cleanup value, not an exact participant ID.");
         return;
     }
-
+    if (!confirm(`Delete all saved test sessions and feedback for participant "${participant}"? This cannot be undone.`)) return;
+    const submit = event.currentTarget.querySelector("button[type=submit]");
+    submit.disabled = true;
     try {
-        const res = await fetch(
-            `${API_BASE}/participant/${testId}?participantNumber=${encodeURIComponent(newName)}`,
-            { method: "PATCH" }
-        );
-
-        if (!res.ok) throw new Error("Update fehlgeschlagen");
-
-        document.getElementById(`name-${testId}`).textContent = newName;
-        document.getElementById(`name-${testId}`).style.display = "inline";
-        document.getElementById(`input-${testId}`).style.display = "none";
-
-        document.querySelector(`[onclick="editName('${testId}')"]`).style.display = "inline-block";
-        document.querySelector(`[onclick="saveName('${testId}')"]`).style.display = "none";
-
-    } catch (err) {
-        console.error(err);
-        alert("Name konnte nicht gespeichert werden");
+        const response = await fetch(`${API_BASE}/delete/${encodeURIComponent(participant)}`, { method: "DELETE" });
+        if (!response.ok) throw new Error("Delete failed");
+        input.value = "";
+        await refreshResults();
+        const status = byId("resultsStatus");
+        status.textContent = `Deletion request completed for participant "${participant}".${status.textContent ? " " + status.textContent : ""}`;
+    } catch {
+        alert("The participant could not be deleted. Check the participant ID and backend connection.");
+    } finally {
+        submit.disabled = false;
     }
-}
+});
 
-
-function getTestTypeFromRow(testId) {
-    if (document.querySelector(`#tableA #name-${testId}`)) return "A";
-    if (document.querySelector(`#tableB #name-${testId}`)) return "B";
-    if (document.querySelector(`#tableC #name-${testId}`)) return "C";
-    if (document.querySelector(`#tableD #name-${testId}`)) return "D";
-    return null;
-}
+refreshResults();

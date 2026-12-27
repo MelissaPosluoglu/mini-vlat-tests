@@ -1,174 +1,144 @@
-/* ===================================================
-   GLOBAL CLEAN STYLE
-   Base styling for the results and administration pages
-   =================================================== */
-
-body {
-    background: #f4f6ff;              /* Light background for reduced visual fatigue */
-    font-family: Inter, sans-serif;   /* Consistent modern sans-serif font */
+body.research-admin {
     margin: 0;
-    padding: 30px;
-    color: #2f3a6e;                   /* Primary text color */
+    background: var(--research-paper);
+    color: var(--research-ink);
+    font-family: var(--research-sans);
+    user-select: text;
+    -webkit-user-select: text;
 }
 
-/* ===================================================
-   PAGE TITLE
-   =================================================== */
+body.research-admin * { box-sizing: border-box; }
 
-.results-title {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 25px;
-    font-weight: 700;
-    color: #5c6fbf;
+.results-main {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 36px clamp(18px, 4vw, 58px) 50px;
 }
 
-/* ===================================================
-   DELETE PARTICIPANT SECTION
-   Used for removing participant data by ID
-   =================================================== */
+.results-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+    gap: 24px;
+    margin-bottom: 27px;
+}
+
+.overview-copy {
+    background: var(--research-plum);
+    color: #fffaf3;
+    padding: clamp(24px, 3vw, 42px);
+    border-radius: 9px;
+}
+
+.overview-copy h1 {
+    font: 400 clamp(36px, 4vw, 61px)/1.05 var(--research-serif);
+    letter-spacing: -2px;
+    margin: 0 0 15px;
+}
+
+.overview-copy p {
+    color: #ebdcd3;
+    max-width: 600px;
+    font: 400 16px/1.65 var(--research-sans);
+    margin: 0;
+}
+
+.session-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    border-top: 1px solid #ffffff36;
+    margin-top: 28px;
+    padding-top: 20px;
+}
+
+.session-summary > div { display: grid; gap: 7px; }
+.session-summary > div + div { border-left: 1px solid #ffffff30; padding-left: 16px; }
+.session-summary strong { font: 400 clamp(28px, 3vw, 43px) var(--research-serif); }
+.session-summary span { color: #ebdcd3; font-size: 12px; }
 
 .delete-section {
-    background: #fff;
-    padding: 15px;
-    width: 320px;
-    margin: 0 auto 30px auto;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.delete-controls {
+    background: var(--research-surface);
+    border: 1px solid var(--research-line);
+    border-top: 3px solid var(--research-clay);
+    border-radius: 9px;
+    padding: 26px;
+    align-self: stretch;
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.delete-controls input {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #c9d3fa;
-    border-radius: 8px;
+.delete-section h2 {
+    color: var(--research-plum);
+    font: 600 23px/1.2 var(--research-serif);
+    margin: 0 0 10px;
 }
-
-.delete-btn {
-    padding: 10px 14px;
-    background: #d9534f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* ===================================================
-   RESULTS TABLE LAYOUT
-   Displays test results in a structured format
-   =================================================== */
-
-.result-table {
-    width: 90%;
-    border-collapse: collapse;
+.delete-section p { color: var(--research-muted); font: 14px/1.6 var(--research-sans); margin: 0 0 22px; }
+.delete-section label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.delete-controls { display: flex; gap: 8px; }
+.delete-controls input, .edit-input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--research-line);
+    border-radius: 5px;
     background: white;
-    margin: 20px auto 40px auto;
-    border: 1px solid #dce3ff;
-    border-radius: 12px;
-    overflow: hidden;
-    font-size: 14px;
+    color: var(--research-ink);
+    padding: 10px;
+    font: 14px var(--research-sans);
 }
 
-.result-table thead {
-    background: #444f8c;
-    color: white;
-}
-
-.result-table th,
-.result-table td {
-    padding: 12px 14px;
-    text-align: left;
-    border-bottom: 1px solid #e5e8ff;
-}
-
-.result-table tr:last-child td {
-    border-bottom: none;
-}
-
-/* ===================================================
-   SCORE BADGE
-   Visual indicator for participant scores
-   =================================================== */
-
-.score-badge {
-    background:  #2f3a6e;
-    color: white;
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 13px;
-}
-
-/* ===================================================
-   ANSWER DETAILS
-   Toggleable display of per-question answers
-   =================================================== */
-
-.answers-btn {
+.delete-btn, .feedback-btn, .edit-btn, .save-btn, .cancel-btn, .answers-btn {
+    font-family: var(--research-sans);
     cursor: pointer;
-    color:  #2f3a6e;
-    font-weight: 600;
-    font-size: 13px;
+    border-radius: 5px;
 }
+.delete-btn { background: var(--research-clay-dark); color: white; border: 1px solid var(--research-clay-dark); padding: 10px 15px; font-weight: 600; }
+.delete-btn:hover { background: #77382b; }
+.results-status { font-size: 13px; color: var(--research-muted); margin: 0 0 13px; }
+.results-status:empty { display: none; }
+.results-container { display: grid; gap: 22px; }
+.condition-panel { overflow: hidden; background: var(--research-surface); border: 1px solid var(--research-line); border-radius: 9px; }
+.condition-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 22px; }
+.condition-heading { display: flex; align-items: center; gap: 13px; }
+.condition-letter { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 50%; background: var(--research-clay); color: white; font: bold 23px var(--research-serif); }
+.condition-heading h2 { margin: 0; color: var(--research-plum); font: 600 24px/1.2 var(--research-serif); }
+.condition-heading p { margin: 3px 0 0; color: var(--research-muted); font-size: 12px; }
+.condition-count { background: var(--research-sage); color: var(--research-plum); padding: 7px 12px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+.result-table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: auto; font-size: 14px; }
+.result-table th { background: var(--research-plum); color: #fffaf3; text-align: left; padding: 13px 20px; font-size: 12px; white-space: nowrap; letter-spacing: .2px; }
+.result-table td { border-bottom: 1px solid #eddfd3; padding: 13px 20px; vertical-align: top; overflow-wrap: anywhere; }
+.result-table tr:last-child td { border-bottom: 0; }
+.result-table tbody tr:not(:has(.empty-row)):hover { background: #f7ede3; }
+.participant-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 120px; }
+.participant-name { font-weight: 600; }
+.edit-btn,.save-btn,.cancel-btn { border: 1px solid var(--research-line); background: transparent; padding: 4px 8px; color: var(--research-plum); font-size: 12px; }
+.edit-btn:hover,.save-btn:hover,.cancel-btn:hover { background: #efddd2; }
+.edit-input { max-width: 170px; padding: 6px; }
+[hidden] { display: none !important; }
+.score-badge { display: inline-block; min-width: 34px; text-align: center; border-radius: 4px; background: var(--research-sage); padding: 5px 9px; color: var(--research-plum); font-weight: 600; }
+.answers-btn { background: transparent; border: 0; color: var(--research-plum); padding: 3px 0; font-weight: 600; font-size: 13px; text-align: left; }
+.answers-btn:hover { text-decoration: underline; }
+.answer-box { margin-top: 9px; font-size: 12px; line-height: 1.6; min-width: 150px; }
+.answer-list { padding: 0; list-style: none; margin: 0; }
+.answer-list li { padding: 3px 0; border-top: 1px solid #eddfd3; }
+.feedback-btn { padding: 6px 12px; background: var(--research-plum); color: white; border: 1px solid var(--research-plum); font-size: 12px; }
+.feedback-btn:hover { background: var(--research-clay-dark); border-color: var(--research-clay-dark); }
+.empty-row { color: var(--research-muted); padding: 23px !important; text-align: center; font-style: italic; }
+.results-footer { padding: 20px clamp(18px,4vw,58px); border-top: 1px solid var(--research-line); color: var(--research-plum); font: italic 14px var(--research-serif); text-align: left; }
+.results-footer span { margin: 0 7px; }
+.research-admin a:focus-visible, .research-admin button:focus-visible, .research-admin input:focus-visible { outline: 2px solid var(--research-clay-dark); outline-offset: 3px; }
 
-.answer-box {
-    display: none;
-    margin-top: 6px;
-    font-size: 13px;
-    line-height: 1.4;
+@media(max-width: 780px) {
+    .results-overview { grid-template-columns: 1fr; }
+    .results-main { padding-top: 22px; }
+    .condition-header { padding: 14px; }
+    .result-table th, .result-table td { padding: 11px 14px; }
 }
-
-/* ===================================================
-   FEEDBACK BUTTON
-   Used to open participant feedback responses
-   =================================================== */
-
-.feedback-btn {
-    background: #2f3a6e;
-    padding: 6px 12px;
-    color: white;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-.feedback-btn:hover {
-    opacity: 0.9;
-}
-
-
-/* ===================================================
-   BACK BUTTON
-   Navigation back to the main page
-   =================================================== */
-
-.back-btn{
-    display:inline-block;
-    margin: 0 0 20px 30px;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    background: #2f3a6e;
-    color: #fff;
-    font-weight: 600;
-}
-
-.back-btn:hover{
-    opacity: 0.9;
-}
-
-
-.edit-btn,
-.save-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    margin-left: 6px;
+@media(max-width: 420px) {
+    .session-summary { gap: 9px; }
+    .session-summary > div + div { padding-left: 9px; }
+    .session-summary span { font-size: 11px; }
+    .condition-heading p { font-size: 11px; }
+    .condition-count { padding: 6px; font-size: 11px; }
 }

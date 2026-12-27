@@ -1,86 +1,114 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Testergebnisse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Results | Mini-VLAT</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/results.css">
 </head>
-
-<body>
-
-<h1 class="results-title">Gespeicherte Testergebnisse</h1>
-<button class="back-btn" onclick="goHome()">← Zur Startseite</button>
-
-
-<div class="delete-section">
-    <h3>Teilnehmer löschen</h3>
-    <div class="delete-controls">
-        <input type="text" id="deleteInput" placeholder="Teilnehmernummer eingeben">
-        <button class="delete-btn" onclick="deleteParticipant()">Löschen</button>
+<body class="research-admin">
+<header class="research-header">
+    <a class="research-brand" href="../index.html">Mini-VLAT <span>Research Platform</span></a>
+    <a class="research-nav-link" href="../index.html">← Back to tests</a>
+</header>
+<main class="results-main">
+    <section class="results-overview">
+        <div class="overview-copy">
+            <h1>Research results</h1>
+            <p>Review saved test sessions, responses and participant feedback across all four experimental conditions.</p>
+            <div class="session-summary" aria-live="polite">
+                <div><strong id="totalSessions">—</strong><span>Saved sessions</span></div>
+                <div><strong id="finishedSessions">—</strong><span>Completed sessions</span></div>
+                <div><strong>4</strong><span>Test conditions</span></div>
+            </div>
+        </div>
+        <section class="delete-section" aria-labelledby="delete-title">
+            <h2 id="delete-title">Participant management</h2>
+            <p>Remove all saved test sessions and feedback for an exact participant ID.</p>
+            <form id="deleteForm">
+                <label for="deleteInput">Participant ID</label>
+                <div class="delete-controls"><input type="text" id="deleteInput" placeholder="Enter participant ID" required><button type="submit" class="delete-btn">Delete</button></div>
+            </form>
+        </section>
+    </section>
+    <p id="resultsStatus" class="results-status" role="status"></p>
+    <div class="results-container">
+    <section class="condition-panel" aria-labelledby="headingA">
+        <div class="condition-header">
+            <div class="condition-heading"><span class="condition-letter">A</span><div><h2 id="headingA">Test A</h2><p>Timed · No feedback</p></div></div>
+            <span class="condition-count" id="countA">Loading…</span>
+        </div>
+        <div class="table-scroll">
+            <table class="result-table" id="tableA">
+                <thead><tr>
+                    <th scope="col">Participant</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Responses</th>
+                    <th scope="col">Feedback</th>
+                </tr></thead>
+                <tbody><tr><td class="empty-row" colspan="5">Loading sessions…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="condition-panel" aria-labelledby="headingB">
+        <div class="condition-header">
+            <div class="condition-heading"><span class="condition-letter">B</span><div><h2 id="headingB">Test B</h2><p>Timed · Immediate feedback</p></div></div>
+            <span class="condition-count" id="countB">Loading…</span>
+        </div>
+        <div class="table-scroll">
+            <table class="result-table" id="tableB">
+                <thead><tr>
+                    <th scope="col">Participant</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Responses</th>
+                    <th scope="col">Feedback</th>
+                </tr></thead>
+                <tbody><tr><td class="empty-row" colspan="5">Loading sessions…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="condition-panel" aria-labelledby="headingC">
+        <div class="condition-header">
+            <div class="condition-heading"><span class="condition-letter">C</span><div><h2 id="headingC">Test C</h2><p>Untimed · Immediate feedback</p></div></div>
+            <span class="condition-count" id="countC">Loading…</span>
+        </div>
+        <div class="table-scroll">
+            <table class="result-table" id="tableC">
+                <thead><tr>
+                    <th scope="col">Participant</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Responses</th>
+                    <th scope="col">Feedback</th>
+                </tr></thead>
+                <tbody><tr><td class="empty-row" colspan="5">Loading sessions…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="condition-panel" aria-labelledby="headingD">
+        <div class="condition-header">
+            <div class="condition-heading"><span class="condition-letter">D</span><div><h2 id="headingD">Test D</h2><p>Untimed · No feedback</p></div></div>
+            <span class="condition-count" id="countD">Loading…</span>
+        </div>
+        <div class="table-scroll">
+            <table class="result-table" id="tableD">
+                <thead><tr>
+                    <th scope="col">Participant</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Responses</th>
+                    <th scope="col">Feedback</th>
+                </tr></thead>
+                <tbody><tr><td class="empty-row" colspan="5">Loading sessions…</td></tr></tbody>
+            </table>
+        </div>
+    </section>
     </div>
-</div>
-
-<div class="results-container">
-
-    <h2>Test A</h2>
-    <table class="result-table" id="tableA">
-        <thead>
-        <tr>
-            <th>TN</th>
-            <th>Gesamtdauer</th>
-            <th>Score</th>
-            <th>Antworten</th>
-            <th>Feedback</th>
-        </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
-    <h2>Test B</h2>
-    <table class="result-table" id="tableB">
-        <thead>
-        <tr>
-            <th>TN</th>
-            <th>Gesamtdauer</th>
-            <th>Score</th>
-            <th>Antworten</th>
-            <th>Feedback</th>
-        </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
-    <h2>Test C</h2>
-    <table class="result-table" id="tableC">
-        <thead>
-        <tr>
-            <th>TN</th>
-            <th>Gesamtdauer</th>
-            <th>Score</th>
-            <th>Antworten</th>
-            <th>Feedback</th>
-        </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
-    <h2>Test D</h2>
-    <table class="result-table" id="tableD">
-        <thead>
-        <tr>
-            <th>TN</th>
-            <th>Gesamtdauer</th>
-            <th>Score</th>
-            <th>Antworten</th>
-            <th>Feedback</th>
-        </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-</div>
-
-
+</main>
+<footer class="results-footer">Universität Stuttgart <span>·</span> Eye-Tracking Research Project</footer>
 <script src="../js/script-results.js"></script>
 </body>
 </html>

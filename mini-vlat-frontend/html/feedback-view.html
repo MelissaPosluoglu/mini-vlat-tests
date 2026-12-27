@@ -2,159 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>View Feedback</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant Feedback | Mini-VLAT</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/results.css">
     <link rel="stylesheet" href="../css/style-feedback.css">
 </head>
-
-<body class="test-page">
-
-<div class="feedback-container">
-    <h1 id="feedback-title">Feedback Details</h1>
-    <div id="feedback-content"></div>
-    <button class="back-btn" onclick="goBack()">← Back</button>
-</div>
-
-<script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const testId = urlParams.get("test_id");
-
-    // 🔑 Test-Typ optional aus URL (sauberer Fallback)
-    let currentTestType = urlParams.get("test_type");
-
-    const API_BASE = "http://localhost:8000";
-
-    async function loadFeedback() {
-        const box = document.getElementById("feedback-content");
-        const title = document.getElementById("feedback-title");
-
-        if (!testId) {
-            box.innerHTML = `<p>No test_id provided.</p>`;
-            return;
-        }
-
-        try {
-            const res = await fetch(
-                `${API_BASE}/feedback/test/${encodeURIComponent(testId)}`
-            );
-
-            // ✅ FALL 1: KEIN FEEDBACK (404)
-            if (res.status === 404) {
-                title.textContent = "Feedback";
-                box.innerHTML = `
-                    <p style="text-align:center;color:#777;">
-                        Für diesen Test wurde noch kein Feedback abgegeben.
-                    </p>
-
-                    <button class="submit-btn" onclick="editFeedback()">
-                        ✏️ Feedback ausfüllen
-                    </button>
-                `;
-                return;
-            }
-
-            // ❌ echter Serverfehler
-            if (!res.ok) {
-                throw new Error("Serverfehler");
-            }
-
-            const data = await res.json();
-
-            // ✅ WICHTIG: zusätzliche Absicherung
-            if (!data.feedback) {
-                title.textContent = "Feedback";
-                box.innerHTML = `
-                    <p style="text-align:center;color:#777;">
-                        Für diesen Test wurde noch kein Feedback abgegeben.
-                    </p>
-
-                    <button class="submit-btn" onclick="editFeedback()">
-                        ✏️ Feedback ausfüllen
-                    </button>
-                `;
-                return;
-            }
-
-            // ✅ FALL 2: FEEDBACK EXISTIERT
-            const f = data.feedback;
-
-            // test_type sicher setzen
-            currentTestType = f.test_type || currentTestType || "A";
-
-            title.textContent = `Feedback for Participant ${f.participantNumber ?? "-"}`;
-
-            box.innerHTML = `
-<div class="feedback-card">
-
-  <h3>General</h3>
-  <p><strong>Test Type:</strong> ${f.test_type ?? "-"}</p>
-
-  <h3>Demographic Information</h3>
-  <p><strong>Age:</strong> ${f.age ?? "-"}</p>
-  <p><strong>Gender:</strong> ${f.gender ?? "-"}</p>
-  <p><strong>Field of Study / Profession:</strong> ${f.field_of_study ?? "-"}</p>
-
-  <h3>Difficulty & Cognitive Load</h3>
-  <p><strong>Overall Difficulty:</strong> ${f.difficulty ?? "-"}</p>
-  <p><strong>Mental Workload:</strong> ${f.mental_load ?? "-"}</p>
-  <p><strong>Stress Level:</strong> ${f.stress ?? "-"}</p>
-  <p><strong>Time Pressure:</strong> ${f.temporal_demand ?? "-"}</p>
-  <p><strong>Physical Demand:</strong> ${f.physical_demand ?? "-"}</p>
-
-  <h3>Understanding & Confidence</h3>
-  <p><strong>Task Understanding:</strong> ${f.task_understanding ?? "-"}</p>
-  <p><strong>Chart Design:</strong> ${f.diagram_quality ?? "-"}</p>
-  <p><strong>Confidence:</strong> ${f.confidence ?? "-"}</p>
-  <p><strong>Strategy Change:</strong> ${f.strategy_change ?? "-"}</p>
-
-  <h3>Vision</h3>
-  <p><strong>Visual Impairment:</strong> ${f.vision_issue ?? "-"}</p>
-  <p><strong>Type of Impairment:</strong> ${f.vision_type ?? "-"}</p>
-  <p><strong>Visual Aid:</strong> ${f.vision_aid ?? "-"}</p>
-
-  <h3>Test Environment</h3>
-  <p><strong>Eye Tracking Issues:</strong> ${f.eye_tracking_issue ?? "-"}</p>
-  <p><strong>Distraction:</strong> ${f.distraction ?? "-"}</p>
-  <p><strong>Fatigue:</strong> ${f.fatigue ?? "-"}</p>
-  <p><strong>Time of Day:</strong> ${f.test_time ?? "-"}</p>
-
-  <h3>Prior Experience</h3>
-  <p><strong>Visualization Experience:</strong> ${f.visualization_experience ?? "-"}</p>
-  <p><strong>Previous Test Experience:</strong> ${f.viz_test_experience ?? "-"}</p>
-
-  <h3>Open Feedback</h3>
-  <p>${f.open_feedback || "-"}</p>
-
-  <button class="submit-btn" onclick="editFeedback()">
-    ✏️ Feedback bearbeiten
-  </button>
-
-</div>
-`;
-
-        } catch (err) {
-            console.error(err);
-            box.innerHTML = `<p>Error while loading feedback.</p>`;
-        }
-    }
-
-    function editFeedback() {
-        // 🔒 absoluter Fallback
-        const type = currentTestType || "A";
-
-        window.location.href =
-            `feedback.html?test_id=${encodeURIComponent(testId)}&test_type=${encodeURIComponent(type)}`;
-    }
-
-    function goBack() {
-        window.location.href = "results.html";
-    }
-
-    loadFeedback();
-</script>
-
-
+<body class="research-admin feedback-detail-page">
+<header class="research-header">
+    <a class="research-brand" href="../index.html">Mini-VLAT <span>Research Platform</span></a>
+    <a class="research-nav-link" href="results.html">← Back to results</a>
+</header>
+<main class="feedback-view">
+    <header class="feedback-overview">
+        <div>
+            <h1 id="feedback-title">Participant feedback</h1>
+            <p id="feedback-subtitle">Study questionnaire responses</p>
+        </div>
+        <a id="edit-feedback" class="feedback-action" hidden>Edit feedback</a>
+    </header>
+    <div id="feedback-content" aria-live="polite">
+        <p class="feedback-message">Loading feedback…</p>
+    </div>
+</main>
+<footer class="results-footer">Universität Stuttgart <span>·</span> Eye-Tracking Research Project</footer>
+<script src="../js/script-feedback-view.js"></script>
 </body>
 </html>

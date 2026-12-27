@@ -1,0 +1,195 @@
+/* Shared visual identity. Test dimensions, image sizes and timing remain
+   in the original condition-specific stylesheets and scripts. */
+:root {
+    --research-paper: #f7f0e5;
+    --research-surface: #fffaf3;
+    --research-plum: #492335;
+    --research-ink: #351e29;
+    --research-clay: #ad5843;
+    --research-clay-dark: #8d4636;
+    --research-muted: #715c5d;
+    --research-line: #ddc5b7;
+    --research-sage: #d7d9c9;
+    --research-lavender: #dcd0da;
+    --research-serif: Georgia, "Times New Roman", serif;
+    --research-sans: "Segoe UI", Arial, sans-serif;
+}
+
+html { background: var(--research-paper) !important; }
+
+.research-header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px clamp(20px, 4vw, 64px);
+    border-bottom: 1px solid var(--research-line);
+    background: var(--research-paper);
+    color: var(--research-plum);
+    box-sizing: border-box;
+}
+
+.research-brand {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    text-decoration: none;
+    color: var(--research-plum);
+    font: bold clamp(29px, 3vw, 40px) var(--research-serif);
+    letter-spacing: -1.5px;
+}
+
+.research-brand span {
+    display: inline-block;
+    padding: 5px 0 5px 20px;
+    border-left: 1px solid var(--research-line);
+    font: italic 17px var(--research-serif);
+    letter-spacing: 0;
+}
+
+.research-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--research-plum);
+    color: #fffaf3;
+    border: 1px solid var(--research-plum);
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-decoration: none;
+    font: 600 14px var(--research-sans);
+}
+
+.research-nav-link:hover { background: var(--research-clay-dark); }
+
+@media (max-width: 580px) {
+    .research-brand span { display: none; }
+    .research-nav-link { padding: 9px 10px; font-size: 12px; }
+}
+
+/* Research test views: paint-only overrides. */
+body.test-page:not(.feedback-page) {
+    background: var(--research-paper) !important;
+    color: var(--research-ink) !important;
+}
+
+body.test-page:not(.feedback-page) #app {
+    background: #fff !important;
+    border-color: var(--research-line) !important;
+    box-shadow: 0 7px 28px rgba(73,35,53,.08) !important;
+}
+
+body.test-page:not(.feedback-page) #app .question-header,
+body.test-page:not(.feedback-page) #app .question-counter,
+body.test-page:not(.feedback-page) #app #question-counter,
+body.test-page:not(.feedback-page) #app .prompt-text,
+body.test-page:not(.feedback-page) #app h2 {
+    color: var(--research-plum) !important;
+}
+
+body.test-page:not(.feedback-page) #app #question-counter {
+    -webkit-text-stroke-color: var(--research-plum);
+}
+
+body.test-page:not(.feedback-page) #app #progressbar {
+    background: #f0dfd6 !important;
+}
+
+body.test-page:not(.feedback-page) #app #progress {
+    background: var(--research-clay) !important;
+}
+
+body.test-page:not(.feedback-page) #app #timer-bg {
+    stroke: #efd8ce !important;
+}
+
+body.test-page:not(.feedback-page) #app #timer-progress {
+    stroke: var(--research-clay) !important;
+}
+
+body.test-page:not(.feedback-page) #app #time-text {
+    color: var(--research-plum) !important;
+}
+
+body.test-page:not(.feedback-page) #app .answers li:not(.answer-correct):not(.answer-wrong) {
+    background: #f8f2eb !important;
+    border-color: var(--research-line) !important;
+    color: var(--research-ink) !important;
+}
+
+body.test-page:not(.feedback-page) #app .answers li:hover:not(.selected):not(.answer-correct):not(.answer-wrong) {
+    background: #efe0d5 !important;
+    border-color: var(--research-clay) !important;
+}
+
+body.test-page:not(.feedback-page) #app .answers li.preselected:not(.answer-correct):not(.answer-wrong) {
+    background: #eee1dc !important;
+    border-color: #b98c84 !important;
+}
+
+body.test-page:not(.feedback-page) #app .answers li.selected:not(.answer-correct):not(.answer-wrong) {
+    background: var(--research-plum) !important;
+    border-color: var(--research-plum) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 2px #ad584322 !important;
+}
+
+/* Feedback semantics remain distinct from selected/neutral states. */
+body.test-page:not(.feedback-page) #app .answer-correct {
+    background-color: #e4f7ea !important;
+    border-color: #3fa96d !important;
+    color: #222 !important;
+}
+
+body.test-page:not(.feedback-page) #app .answer-correct-selected {
+    border-color: #2e8f55 !important;
+}
+
+body.test-page:not(.feedback-page) #app .answer-wrong {
+    background-color: #f9e5e5 !important;
+    border-color: #d14f4b !important;
+    color: #222 !important;
+}
+
+body.test-page:not(.feedback-page) #app .answer-wrong-selected {
+    border-color: #c43737 !important;
+}
+
+body.test-page:not(.feedback-page) #app :is(.next-btn, .start-btn, .back-home-btn) {
+    background: var(--research-plum) !important;
+    color: #fff !important;
+}
+
+body.test-page:not(.feedback-page) #app :is(.next-btn, .start-btn, .back-home-btn):hover:not(:disabled) {
+    background: var(--research-clay-dark) !important;
+}
+
+body.test-page:not(.feedback-page) #app :is(.next-btn, .start-btn, .back-home-btn):disabled {
+    background: #bba2aa !important;
+    color: #fff !important;
+}
+
+body.test-page:not(.feedback-page) #app #number-input-screen,
+body.test-page:not(.feedback-page) #app .test-intro-screen {
+    background: var(--research-surface) !important;
+    border-color: var(--research-line) !important;
+    color: var(--research-ink) !important;
+}
+
+body.test-page:not(.feedback-page) #app #participantNumber {
+    border-color: var(--research-line) !important;
+}
+
+body.test-page:not(.feedback-page) #app .card-screen {
+    background-color: var(--research-surface) !important;
+    border-color: var(--research-line) !important;
+    color: var(--research-ink) !important;
+}
+body.test-page:not(.feedback-page) #app .card-screen :is(h1,h2,h3,p,label) {
+    color: var(--research-plum) !important;
+}
+body.test-page:not(.feedback-page) #app .card-screen input {
+    border-color: var(--research-line) !important;
+    color: var(--research-ink) !important;
+}
