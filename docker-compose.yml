@@ -1,22 +1,32 @@
-services:
+name: mini-vlat-portfolio
 
+services:
   mongo:
-    image: mongo
-    restart: always
-    ports:
-      - "27017:27017"
+    image: mongo:7
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
     build: ./mini-vlat-backend
-    restart: always
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
-      - mongo
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8090:80"
     volumes:
-      - ./mini-vlat-backend:/app
+      - ./mini-vlat-frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
 
 volumes:
   mongo_data:

@@ -22,7 +22,7 @@ app = FastAPI()
 # Enable CORS to allow communication with the frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],     # Allow all origins (development & study deployment)
+    allow_origins=["http://localhost:8090", "http://127.0.0.1:8090"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
