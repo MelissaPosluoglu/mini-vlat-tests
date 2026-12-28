@@ -1,0 +1,24 @@
+.demo-notice {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    color: #492335;
+    background: #e4d9c7;
+    border-bottom: 1px solid #ad5843;
+    font: 600 12px/1.5 system-ui, sans-serif;
+    text-align: center;
+}
+.demo-notice a, .demo-notice button {
+    color: #492335;
+    background: #fffaf3;
+    border: 1px solid #ad5843;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
