@@ -1,154 +1,232 @@
+# Mini-VLAT Research Platform
 
-# 🧠 Mini-VLAT Tests  
-## Visualization Literacy & Gaze Patterns
+An interactive research platform for investigating visualization literacy, visual attention, and the effects of time pressure and immediate feedback on task performance.
 
-An interactive web-based test platform for scientific studies on **visualization literacy** and **eye-tracking behavior**.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
 
-This project implements **four variants** of the **Mini-VLAT (Visualization Literacy Assessment Test)** and extends them with modern web technologies, unified UI design, backend data storage, and eye-tracking compatibility.
+## Overview
 
-The platform consists of a **Frontend (HTML/CSS/JavaScript)** and a **Backend (FastAPI + MongoDB)**, deployed using **Docker Compose**.
+Mini-VLAT Research Platform is a full-stack web application developed in the context of an academic eye-tracking research project at the University of Stuttgart.
 
----
+The platform implements four experimental variants of the Mini Visualization Literacy Assessment Test (Mini-VLAT), enabling comparisons between different timing and feedback conditions.
 
-## 🔧 Technologies
+It provides an interactive assessment interface, persistent session storage, participant management, and structured post-assessment questionnaires.
 
-| Component | Technology |
-|---------|------------|
+## Key Features
+
+- Four experimental assessment conditions
+- Twelve visualization literacy tasks per assessment
+- Timed and untimed test execution
+- Immediate correctness feedback in selected conditions
+- Question-level response time tracking
+- Automated score calculation
+- Persistent session and questionnaire storage
+- Research results dashboard
+- Participant management
+- Containerized deployment
+- Automated API smoke tests
+- Custom research-oriented interface
+
+## Experimental Conditions
+
+| Condition | Time Limit | Immediate Feedback |
+|-----------|------------|--------------------|
+| Test A | Yes | No |
+| Test B | Yes | Yes |
+| Test C | No | Yes |
+| Test D | No | No |
+
+All four conditions use the same underlying set of visualization literacy tasks.
+
+This experimental structure supports investigation of the relationship between time pressure, feedback, and visualization comprehension.
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U[Participant or Researcher] --> F[Frontend - Nginx]
+    F --> A[FastAPI REST API]
+    A --> M[(MongoDB)]
+    S[API Smoke Tests] --> A
+
+    subgraph Docker Compose
+        F
+        A
+        M
+    end
+```
+
+The application separates presentation, application logic, and persistent data storage into independently containerized services.
+
+## Assessment Workflow
+
+```mermaid
+flowchart TD
+    A[Select Test Condition] --> B[Initialize Session]
+    B --> C[Complete Visualization Tasks]
+    C --> D[Store Responses and Response Times]
+    D --> E[Calculate Final Score]
+    E --> F[Complete Feedback Questionnaire]
+    F --> G[Review Research Results]
+```
+
+## Technology Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Web Server | Nginx |
 | Backend | Python 3.11, FastAPI, Uvicorn |
+| Data Validation | Pydantic |
 | Database | MongoDB |
-| Platform | Docker & Docker Compose |
-| Frontend | HTML, CSS, JavaScript |
-| Research Focus | Visualization Literacy, Eye Tracking |
+| Deployment | Docker, Docker Compose |
+| Testing | Python API smoke tests |
+| Version Control | Git, GitHub |
 
----
-## 📥 Prerequisites
+## Repository Structure
 
-Please install the following before running the project:
-
-### ✔ Python 3.11  
-https://www.python.org/downloads/release/python-3110/
-
-### ✔ Docker Desktop  
-(Includes Docker Compose)  
-https://www.docker.com/products/docker-desktop/
-
-### ✔ Web Browser  
-Chrome or Firefox recommended
-
----
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the Repository
-
-```bash
-git clone <https://github.com/MelissaPosluoglu/Mini-VLAT-Tests.git>
+```text
+mini-vlat-tests/
+??? mini-vlat-backend/
+?   ??? backend/
+?   ?   ??? main.py
+?   ?   ??? models.py
+?   ?   ??? database.py
+?   ??? Dockerfile
+?   ??? requirements.txt
+??? mini-vlat-frontend/
+?   ??? css/
+?   ??? html/
+?   ??? images/
+?   ??? js/
+?   ??? index.html
+??? scripts/
+?   ??? smoke_test.py
+??? docs/
+?   ??? api.md
+??? docker-compose.yml
+??? README.md
 ```
 
-### 2️⃣ Navigate to the Backend Directory
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Docker with Docker Compose
+- Modern web browser
+- Python 3.11 for local smoke tests
+
+### Installation
+
+Clone the repository:
 
 ```bash
-cd mini-vlat-backend
+git clone https://github.com/MelissaPosluoglu/mini-vlat-tests.git
+cd mini-vlat-tests
 ```
 
-### 3️⃣ Start Backend & Database
-```bash
-docker-compose up --build
-```
-
-### 4️⃣ Open the Frontend
-The frontend is fully static and does not require a server.
-
-mini-vlat-frontend/index.html
-
-
-Open the file directly in your browser.
-
-5️⃣ Stop Docker (Optional)
+Start the application:
 
 ```bash
-docker-compose down
+docker compose up -d --build
 ```
 
+### Local Services
 
-## 📊 Test Conditions Overview
+| Service | Address |
+|---------|---------|
+| Research Platform | http://localhost:8090 |
+| REST API | http://localhost:8000 |
+| Interactive API Documentation | http://localhost:8000/docs |
 
-All test variants use the same Mini-VLAT question set (12 questions).
-They differ only in time pressure, feedback, and interaction design.
+Stop the application:
 
-### 🅰️ Test A — Time Pressure (Baseline)
+```bash
+docker compose down
+```
 
-Description:
-Baseline condition with strict time constraints.
+MongoDB data persists in a Docker volume.
 
-Features:
+## API Documentation
 
-- 12 Mini-VLAT questions
-- ⏱ 25–30 seconds per question
-- Circular countdown timer
-- Automatic progression
-- ❌ No feedback
-- Measures performance under time pressure
+The FastAPI backend exposes endpoints for session initialization, answer storage, score calculation, participant management, and questionnaire handling.
 
-### 🅱️ Test B — Time Pressure + Feedback
+See the [API documentation](docs/api.md) for the endpoint overview.
 
-Description:
-Timed condition with immediate correctness feedback.
+Interactive OpenAPI documentation is available at:
 
-Features:
+http://localhost:8000/docs
 
-- 12 Mini-VLAT questions
-- ⏱ 25–30 seconds per question
-- Circular countdown timer
-- ✅ Immediate feedback (correct / incorrect)
-- Correct solution displayed for 2 seconds
-- Supports learning and strategy analysis
+## Testing
 
-### 🅲 Test C — No Time Pressure + Feedback
+Run the automated API smoke tests against the running local application:
 
-Description:
-Interactive condition without visible time pressure.
+```bash
+python scripts/smoke_test.py
+```
 
-Features:
+The smoke tests verify:
 
-- 12 Mini-VLAT questions
-- ⏸ No time limit
-- ✅ Immediate feedback after each answer
-- Correct solution displayed for 2 seconds
-- Automatic or manual progression
-- Separates perception from decision-making
+- Session creation
+- Answer storage
+- Score and completion time calculation
+- Results retrieval
+- Feedback storage and retrieval
+- Synthetic test data cleanup
 
-### 🅳 Test D — No Time Pressure (Baseline)
+## Research Context
 
-Description:
-Control condition without time pressure or feedback.
+The platform was developed to support investigation of:
 
-Features:
-
-- 12 Mini-VLAT questions
-- ⏸ No time limit
-- ❌ No feedback
-- Manual progression only
-- Serves as a baseline comparison condition
-
-### 🗂️ Data Handling & Storage
-
-Each test session is stored with a unique test_id
-
-Stored data includes:
-  - Selected answers
-  - Correctness per question
-  - Time spent per question
-  - Total completion time
-  - Final score
-- Feedback questionnaires are stored separately
-- Feedback is linked via test_id
-- MongoDB acts as the single source of truth
-
-### 📈 Research Context
-
-This platform was developed for a scientific research project investigating:
 - Visualization literacy
-- Effects of time pressure
-- Impact of immediate feedback
-- Strategy adaptation during visual decision-making
-- Eye-tracking behavior in controlled experiments
+- Visual attention and gaze patterns
+- Time pressure in visual decision-making
+- Cognitive workload
+- Immediate feedback and strategy adaptation
+
+The companion repository contains the eye-tracking analysis and statistical evaluation:
+
+[Eye-Tracking & Visualization Literacy](https://github.com/MelissaPosluoglu/eye-tracking-visualization-literacy)
+
+## Research Reference
+
+Pandey, S., & Ottley, A. (2023).
+
+Mini-VLAT: A Short and Effective Measure of Visualization Literacy.
+
+Computer Graphics Forum.
+
+https://doi.org/10.1111/cgf.14809
+
+## Research Integrity and Limitations
+
+This repository presents a portfolio-oriented revision of the original academic group project.
+
+The redesigned interface has not been independently validated as equivalent to the original experimental interface. Changes in presentation may influence visual attention and gaze behavior.
+
+The application records assessment responses and timing information. Dedicated eye-tracking hardware and external analysis workflows are required for gaze data collection and evaluation.
+
+The current deployment is intended for local research demonstrations using synthetic participant data. Public deployment requires additional access controls and data protection measures.
+
+## Acknowledgments
+
+Developed in the context of an academic research project at the University of Stuttgart.
+
+The original Mini-VLAT assessment and its scientific foundations are credited to the respective researchers. Contributions to the original group project are preserved in the repository history.
+
+## Application Preview
+
+![Application screenshot](docs/images/homepage.png)
+
+![Application screenshot](docs/images/timed-assessment.png)
+
+![Application screenshot](docs/images/instant-feedback.png)
+
+![Application screenshot](docs/images/results-dashboard.png)
+
+![Application screenshot](docs/images/feedback-questionnaire.png)
