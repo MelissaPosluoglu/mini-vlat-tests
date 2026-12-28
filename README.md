@@ -2,11 +2,16 @@
 
 An interactive research platform for investigating visualization literacy, visual attention, and the effects of time pressure and immediate feedback on task performance.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-492335)](https://melissaposluoglu.github.io/mini-vlat-tests/)
+
+The public demo uses four original illustrative tasks per condition and browser-local session storage. The full research platform is available via Docker Compose.
+
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+
 
 ## Overview
 
@@ -91,25 +96,37 @@ flowchart TD
 
 ```text
 mini-vlat-tests/
-??? mini-vlat-backend/
-?   ??? backend/
-?   ?   ??? main.py
-?   ?   ??? models.py
-?   ?   ??? database.py
-?   ??? Dockerfile
-?   ??? requirements.txt
-??? mini-vlat-frontend/
-?   ??? css/
-?   ??? html/
-?   ??? images/
-?   ??? js/
-?   ??? index.html
-??? scripts/
-?   ??? smoke_test.py
-??? docs/
-?   ??? api.md
-??? docker-compose.yml
-??? README.md
+|-- .github/
+|   `-- workflows/
+|       `-- pages-demo.yml
+|-- demo/
+|   |-- charts/
+|   |-- core-questions.js
+|   |-- demo-api.js
+|   |-- demo.css
+|   `-- README.md
+|-- docs/
+|   |-- images/
+|   `-- api.md
+|-- mini-vlat-backend/
+|   |-- backend/
+|   |   |-- main.py
+|   |   |-- models.py
+|   |   `-- database.py
+|   |-- Dockerfile
+|   `-- requirements.txt
+|-- mini-vlat-frontend/
+|   |-- css/
+|   |-- html/
+|   |-- images/
+|   |-- js/
+|   `-- index.html
+|-- scripts/
+|   |-- build_demo.py
+|   |-- demo_smoke_test.cjs
+|   `-- smoke_test.py
+|-- docker-compose.yml
+`-- README.md
 ```
 
 ## Getting Started
